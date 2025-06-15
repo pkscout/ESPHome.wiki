@@ -30,7 +30,7 @@ That's just a little algebra to get the source voltage (instead of the formula y
 I'm taking the battery voltage and converting to a percent using a `calibrate_linear` filter.  Please don't ask my why I have to use 4.14V for the max voltage on my 3.7V battery.  This still all seems a bit like dark magic to me, but what I can say is that when fully charged, the battery reports back just over 4.14V.
 
 You'll note the battery level has a 1200 second update interval.  That's because I want the battery level to update when to voltage does.  So you'll see in the voltage entry that I update the battery level component any time the voltage changes.  The long update interval on the battery level is to minimum the number of times the battery level updates out of sync.
-
+### Full Sensor YAML
 ```
 sensor:
   - platform: adc
