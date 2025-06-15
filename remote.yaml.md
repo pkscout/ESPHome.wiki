@@ -100,7 +100,7 @@ For most of my buttons having a long press wasn't useful, so I mostly changed al
                 data: {button: "${uname} vol_up"}
             - delay: 0.6s
 ```
-Just a note that `${uname}` is a replacement.  I did that so I could name the remote at compile time and have all the buttons report back a unique name.
+Just a note that `${uname}` is a replacement.  I did that so I could name the remote at compile time and have all the buttons report back a unique name even across remotes (just in case I ever add another remote).
 
 ### Power Button Deepsleep
 In the original project, the remote is set to sleep after 20 minutes of inactivity.  I didn't want to always wonder if the remote had gone to sleep while I'm watching a long movie, so I set it up so that the Power Button wakes the unit out of deep sleep and puts it back in deep sleep.  I added a switch that is set to `ON` at boot (and wake) and then have the Power function set that switch to off before going into deep sleep.  This all works because when you press the button to wake the remote, the ESP32 does not actually register that as a button push.
