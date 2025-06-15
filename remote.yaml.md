@@ -77,7 +77,7 @@ sensor:
 ```
 
 ### Visual Example
-Here's what this looks like in Home Assistant:
+Here's what this looks like in Home Assistant:  
 <img width="328" alt="battery voltage and level" src="https://github.com/user-attachments/assets/9ef4ed67-fb29-407a-a2f1-df411533a8d1" />
 
 ## Other Changes
