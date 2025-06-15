@@ -74,3 +74,55 @@ sensor:
             return 0;
           }
 ```
+## Other Changes
+If you are here just to see the battery stuff, you're done.  I did make some other changes (outside button layout) that might be of interest, so I'm including some information here about them.
+
+### Repeat on Button Hold
+For most of my buttons having a long press wasn't useful, so I mostly changed all the buttons to respond on a single press and ignore anything else.  For things like Volume, I really wanted to hold the button down and have a command repeated until I released.  Here's an example of that:
+```
+  - platform: gpio
+    pin:
+      number: GPIO12
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: vol_up
+    id: vol_up
+    internal: true
+    on_press:
+      - while:
+          condition:
+            binary_sensor.is_on: vol_up
+          then:
+            - homeassistant.event:
+                event: esphome.remote_button_pressed
+                data: {button: "${uname} vol_up"}
+            - delay: 0.6s
+```
+Just a note that `${uname}` is a replacement.  I did that so I could name the remote at compile time and have all the buttons report back a unique name.
+
+### Power Button Deepsleep
+In the original project, the remote is set to sleep after 20 minutes of inactivity.  I didn't want to always wonder if the remote had gone to sleep while I'm watching a long movie, so I set it up so that the Power Button wakes the unit out of deep sleep and puts it back in deep sleep.  I added a switch that is set to `ON` at boot (and wake) and then have the Power function set that switch to off before going into deep sleep.  This all works because when you press the button to wake the remote, the ESP32 does not actually register that as a button push.
+```
+deep_sleep:
+  id: deep_sleep_ctrl
+  wakeup_pin:
+    number: GPIO0
+    inverted: true
+    allow_other_uses: true
+
+switch:
+  - platform: template
+    name: active
+    id: active
+    icon: mdi:remote
+    optimistic: true
+    restore_mode: ALWAYS_ON
+    on_turn_off:
+      - delay: 5s
+      - deep_sleep.enter: deep_sleep_ctrl
+```
+With that, I can now have a Home Assistant automation that turns on my AV gear when the `active` switch goes from `OFF` to `ON` and turn off my AV gear when the `active` switch goes from `ON` to `OFF`.  An interesting side effect of this strategy is that you can turn the remote off from within Home Assistant.  I use this sometimes because I also have a soft remote defined in Home Assistant, so if I turn things off there, I can turn off the remote as well.
+
+With my regular usage (about 3 - 4 hours a night of TV watching), I can get about six days of battery life.  It's not the 2 weeks mentioned in the original project, but it's a trade off I'm willing to accept to not have to wake up the remote when I want to pause something.  And now that I have a battery level, I have Home Assistant notify me when it gets to 20% so I can plug it in to charge it.
