@@ -30,6 +30,7 @@ That's just a little algebra to get the source voltage (instead of the formula y
 I'm taking the battery voltage and converting to a percent using a `calibrate_linear` filter.  Please don't ask my why I have to use 4.14V for the max voltage on my 3.7V battery.  This still all seems a bit like dark magic to me, but what I can say is that when fully charged, the battery reports back just over 4.14V.
 
 You'll note the battery level has a 1200 second update interval.  That's because I want the battery level to update when to voltage does.  So you'll see in the voltage entry that I update the battery level component any time the voltage changes.  The long update interval on the battery level is to minimum the number of times the battery level updates out of sync.
+
 ### Full Sensor YAML
 ```
 sensor:
@@ -74,6 +75,11 @@ sensor:
             return 0;
           }
 ```
+
+### Visual Example
+Here's what this looks like in Home Assistant:
+<img width="328" alt="battery voltage and level" src="https://github.com/user-attachments/assets/9ef4ed67-fb29-407a-a2f1-df411533a8d1" />
+
 ## Other Changes
 If you are here just to see the battery stuff, you're done.  I did make some other changes (outside button layout) that might be of interest, so I'm including some information here about them.
 
