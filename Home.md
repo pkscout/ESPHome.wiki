@@ -1,0 +1,1 @@
+The wiki for my ESPHome configs is to document odd or interesting things about the hardware or usage.
