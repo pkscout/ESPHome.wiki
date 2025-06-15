@@ -6,7 +6,7 @@ The Lolin Wemos32 Lite board does not have a voltage divider, so there's no buil
 
 There isn't a ton of space between the board and the battery (especially because the battery I bought is a bit thicker than the one specified for the project), so I had to do my best to route all the wires down the side, and I trimmed a bit of the inside separator structure from the bottom of the remote for good measure.  There's a tiny bow in the middle of one side of the remote, and I think I could've fixed it, but eventually you decide that 95% is close enough.
 
-## The Battyer Level Config Changes
+## The Battery Related Config Changes
 To be able to use GPIO36 at all, you need to change the YAML to use the actual Lolin32 Lite board definition instead of the generic ESP32 dev definition.
 ```
 esp32:
